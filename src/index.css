@@ -1,0 +1,77 @@
+@import "@fontsource-variable/figtree";
+@import "tailwindcss";
+
+/* ---------- Design tokens ----------
+   Palette: pine-teal brand, deep ink text, a warm amber used only for
+   time-sensitive states (slot holds, expiring subscriptions). */
+@theme {
+  --font-sans:
+    "Figtree Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  --color-brand-50: #eef7f4;
+  --color-brand-100: #d5ece5;
+  --color-brand-200: #aedacd;
+  --color-brand-500: #1f8a70;
+  --color-brand-600: #0e7c66;
+  --color-brand-700: #0b6453;
+  --color-brand-900: #0a3b33;
+
+  --color-ink: #14222e;
+  --color-muted: #5a6b77;
+  --color-surface: #f6f8f7;
+  --color-line: #dce5e1;
+
+  --color-danger: #b42318;
+  --color-danger-bg: #fdecea;
+  --color-success: #17794f;
+  --color-success-bg: #e4f5ec;
+  --color-warn: #8a5a00;
+  --color-warn-bg: #fff4d6;
+
+  /* Breakpoints (Tailwind defaults, listed so the team has one reference)
+     sm 640px | md 768px | lg 1024px | xl 1280px */
+
+  --radius-control: 0.625rem; /* buttons, inputs */
+  --radius-panel: 1rem; /* cards, sheets */
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    @apply bg-surface font-sans text-base text-ink antialiased;
+    min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-ink;
+  }
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+  /* Respect users who ask for less motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Small helpers used by several components */
+@utility safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+@utility tap {
+  min-height: 2.75rem; /* 44px minimum touch target */
+}
