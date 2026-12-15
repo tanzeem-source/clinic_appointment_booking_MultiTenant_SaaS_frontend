@@ -3,6 +3,9 @@ import { AppLayout } from "@/components/layout/AppLayout";
 import { PlaceholderPage } from "@/pages/PlaceholderPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { UiShowcasePage } from "@/pages/dev/UiShowcasePage";
+import { LoginPage } from "@/pages/auth/LoginPage";
+import { RegisterPage } from "@/pages/auth/RegisterPage";
+import { VerifyOtpPage } from "@/pages/auth/VerifyOtpPage";
 
 /*
  * Every route in the app, with a placeholder until its day arrives.
@@ -38,15 +41,9 @@ export const router = createBrowserRouter([
       },
 
       // Auth
-      { path: "/login", element: <PlaceholderPage title="Log in" day={2} /> },
-      {
-        path: "/register",
-        element: <PlaceholderPage title="Create your account" day={2} />,
-      },
-      {
-        path: "/verify-otp",
-        element: <PlaceholderPage title="Verify your email" day={2} />,
-      },
+      { path: "/login", element: <LoginPage /> },
+      { path: "/register", element: <RegisterPage /> },
+      { path: "/verify-otp", element: <VerifyOtpPage /> },
       {
         path: "/forgot-password",
         element: <PlaceholderPage title="Forgot password" day={3} />,

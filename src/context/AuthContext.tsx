@@ -8,14 +8,21 @@ import {
   type ReactNode,
 } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { getSession, logout as logoutRequest } from "@/api/auth";
+import {
+  getSession,
+  login as loginRequest,
+  logout as logoutRequest,
+} from "@/api/auth";
 import type { SessionUser } from "@/types";
 
 interface AuthState {
   user: SessionUser | null;
   /** True only during the first check on app start */
   loading: boolean;
-  refresh: () => Promise<void>;
+  /** Log in and return the user (or null if the session could not be loaded). Throws on wrong credentials. */
+  login: (email: string, password: string) => Promise<SessionUser | null>;
+  /** Re-check the session (for example after verifying an OTP) */
+  refresh: () => Promise<SessionUser | null>;
   /** Clear the local session (used by the 401 handler and after logout) */
   clear: () => void;
   logout: () => Promise<void>;
@@ -29,7 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
-    setUser(await getSession());
+    const u = await getSession();
+    setUser(u);
+    return u;
   }, []);
 
   useEffect(() => {
@@ -42,6 +51,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false;
     };
+  }, []);
+
+  const login = useCallback(async (email: string, password: string) => {
+    await loginRequest(email, password); // sets the cookie
+    const u = await getSession(); // login does not return the user, so ask the server who we are
+    setUser(u);
+    return u;
   }, []);
 
   const clear = useCallback(() => {
@@ -58,8 +74,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [clear]);
 
   const value = useMemo(
-    () => ({ user, loading, refresh, clear, logout }),
-    [user, loading, refresh, clear, logout],
+    () => ({ user, loading, login, refresh, clear, logout }),
+    [user, loading, login, refresh, clear, logout],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

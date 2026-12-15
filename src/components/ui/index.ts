@@ -1,6 +1,7 @@
 export { Button } from './Button'
 export { Spinner } from './Spinner'
 export { Input, Select, Textarea } from './Field'
+export { PasswordInput } from './PasswordInput'
 export { Card } from './Card'
 export { Badge } from './Badge'
 export { Skeleton, PageSkeleton } from './Skeleton'

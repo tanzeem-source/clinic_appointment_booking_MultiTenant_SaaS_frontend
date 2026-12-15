@@ -1,12 +1,20 @@
 export type Role = "PATIENT" | "CLINIC_ADMIN" | "CLINIC_STAFF";
 
-/** The logged-in user as returned by the session endpoint. Adjust to match your backend. */
+/** What the person picks on the register page. */
+export type AccountType = "patient" | "clinic";
+
+/** The logged-in user, as returned by GET /api/auth/me. */
 export interface SessionUser {
   id: string;
   name: string;
   email: string;
   role: Role;
   tenantId?: string | null;
-  /** Only for clinic users */
-  subscriptionStatus?: "ACTIVE" | "EXPIRED" | "PENDING" | string;
+}
+
+/** What login and verify-otp return (the server also sets the auth cookie). */
+export interface AuthResult {
+  message: string;
+  role: Role;
+  tenantId: string | null;
 }

@@ -53,26 +53,42 @@ interface BaseProps {
   error?: string;
 }
 
+interface InputExtraProps extends BaseProps {
+  /** Something shown inside the right edge of the input, such as a show/hide button. */
+  endAdornment?: ReactNode;
+}
+
 export const Input = forwardRef<
   HTMLInputElement,
-  InputHTMLAttributes<HTMLInputElement> & BaseProps
->(function Input({ label, hint, error, className, id, ...rest }, ref) {
+  InputHTMLAttributes<HTMLInputElement> & InputExtraProps
+>(function Input(
+  { label, hint, error, className, id, endAdornment, ...rest },
+  ref,
+) {
   const autoId = useId();
   const fieldId = id ?? autoId;
   return (
     <FieldShell id={fieldId} label={label} hint={hint} error={error}>
-      <input
-        ref={ref}
-        id={fieldId}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy(fieldId, error, hint)}
-        className={cn(
-          control,
-          error ? "border-danger" : "border-line",
-          className,
+      <div className="relative">
+        <input
+          ref={ref}
+          id={fieldId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy(fieldId, error, hint)}
+          className={cn(
+            control,
+            error ? "border-danger" : "border-line",
+            endAdornment && "pr-12",
+            className,
+          )}
+          {...rest}
+        />
+        {endAdornment && (
+          <div className="absolute inset-y-0 right-0 flex items-center">
+            {endAdornment}
+          </div>
         )}
-        {...rest}
-      />
+      </div>
     </FieldShell>
   );
 });
