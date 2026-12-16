@@ -29,7 +29,7 @@ export async function getSession(): Promise<SessionUser | null> {
     });
     return data.user ?? null;
   } catch {
-    // 401 = no cookie or session ended. 403 = invalid or expired cookie.
+    // 401 = no cookie, expired cookie or session ended
     return null;
   }
 }
@@ -101,4 +101,32 @@ export async function logout(): Promise<void> {
 /** Ends every session on every device (used on the profile page, Day 8). */
 export async function logoutAll(): Promise<void> {
   await api.post(PATHS.logoutAll);
+}
+
+/** Always answers 200 with the same message, whether or not the email has an account. */
+export async function forgotPassword(email: string): Promise<string> {
+  const { data } = await api.post<{ message: string }>(
+    PATHS.forgotPassword,
+    { email },
+    { silent: true },
+  );
+  return data.message;
+}
+
+export interface ResetPasswordInput {
+  email: string;
+  otp: string;
+  newPassword: string;
+}
+
+/** Sets a new password. This ends every session on every device and does NOT log the person in. */
+export async function resetPassword(
+  input: ResetPasswordInput,
+): Promise<string> {
+  const { data } = await api.post<{ message: string }>(
+    PATHS.resetPassword,
+    input,
+    { silent: true },
+  );
+  return data.message;
 }

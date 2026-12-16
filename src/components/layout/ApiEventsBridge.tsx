@@ -26,7 +26,7 @@ export function ApiEventsBridge() {
     return onApiEvent((event) => {
       switch (event) {
         case "unauthorized": {
-          // Only act if we thought someone was logged in (session expired)
+          // Only act if we thought someone was logged in (their session ended or was revoked)
           if (!user) return;
           clear();
           toast.error("Your session has ended. Please log in again.");
@@ -38,10 +38,18 @@ export function ApiEventsBridge() {
           break;
         }
         case "payment-required":
-          toast.error(
-            "Your clinic subscription is not active. Renew it to continue.",
-          );
-          if (user?.role === "CLINIC_ADMIN") navigate("/clinic/subscribe");
+          if (user?.role === "CLINIC_ADMIN") {
+            toast.error(
+              "Your clinic subscription is not active. Renew it to continue.",
+            );
+            if (location.pathname !== "/clinic/subscribe")
+              navigate("/clinic/subscribe");
+          } else {
+            // Staff cannot pay: tell them who can
+            toast.error(
+              "Your clinic's subscription is not active. Please ask your clinic admin to renew it.",
+            );
+          }
           break;
         case "rate-limited":
           toast.error("Too many attempts. Please wait a moment and try again.");

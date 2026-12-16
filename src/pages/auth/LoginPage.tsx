@@ -77,15 +77,21 @@ export function LoginPage() {
       title="Log in"
       subtitle="Welcome back."
       footer={
-        <>
-          New here?{" "}
-          <Link
-            to="/register"
-            className="font-semibold text-brand-700 hover:underline"
-          >
-            Create an account
-          </Link>
-        </>
+        <div className="space-y-2">
+          <p>
+            New here?{" "}
+            <Link
+              to="/register"
+              className="font-semibold text-brand-700 hover:underline"
+            >
+              Create an account
+            </Link>
+          </p>
+          <p className="text-sm">
+            Clinic staff logging in for the first time? Use &ldquo;Forgot
+            password&rdquo; to set your password.
+          </p>
+        </div>
       }
     >
       <form onSubmit={onSubmit} noValidate className="space-y-4">

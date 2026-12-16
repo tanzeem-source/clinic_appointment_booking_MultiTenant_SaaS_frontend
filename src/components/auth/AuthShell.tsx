@@ -40,7 +40,7 @@ export function AuthShell({
         </ul>
       </aside>
 
-      <div className="p-5 sm:p-8">
+      <div className="min-w-0 p-5 sm:p-8">
         <div className="mb-6 space-y-1">
           <h1 className="text-2xl sm:text-3xl">{title}</h1>
           {subtitle && <p className="text-muted">{subtitle}</p>}

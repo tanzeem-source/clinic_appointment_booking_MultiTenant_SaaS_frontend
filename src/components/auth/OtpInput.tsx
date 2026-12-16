@@ -66,7 +66,7 @@ export function OtpInput({
     <div
       role="group"
       aria-label={`${length}-digit verification code`}
-      className="flex justify-center gap-2 sm:gap-3"
+      className="flex w-full justify-center gap-2 sm:gap-3"
     >
       {digits.map((digit, i) => (
         <input
@@ -86,7 +86,7 @@ export function OtpInput({
           aria-invalid={hasError || undefined}
           disabled={disabled}
           className={cn(
-            "h-12 w-11 rounded-control border bg-white text-center text-xl font-semibold text-ink sm:h-14 sm:w-12",
+            "h-12 min-w-0 max-w-12 flex-1 rounded-control border bg-white text-center text-xl font-semibold text-ink sm:h-14 sm:max-w-14",
             hasError ? "border-danger" : "border-line",
             "disabled:bg-surface",
           )}
